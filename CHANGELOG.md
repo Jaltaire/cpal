@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **CoreAudio**: The process-tap functions used for loopback recording are looked up at run time
+  instead of being linked, so binaries built for macOS before 14.2 no longer import them. Loopback
+  recording returns `ErrorKind::UnsupportedOperation` where they are unavailable.
+
 ## [0.18.2] - 2026-08-16
 
 ### Added
